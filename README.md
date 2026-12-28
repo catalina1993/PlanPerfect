@@ -9,7 +9,7 @@ The screens were designed in Figma first and then coded with Claude Code.
 - **Projects:** a four-step setup, tasks with priorities and due dates, files, activity, and progress that updates as tasks are finished
 - **Notes:** text, tags, checklists, drawings and pictures. PlanPerfect finds a day, a place or a phone number in the text and offers to add it to the calendar
 - **Routines:** daily, weekly or one-time habits with sub-tasks, streaks and a step-by-step timer
-- **Also:** diary, lists, calendar, reminders, focus timer, time tracking, analytics, search, guides, profile and settings
+- **Also:** diary, lists, calendar, reminders, focus timer with preset or custom lengths, time tracking, analytics, search, guides, profile and settings
 
 ## Good to know
 

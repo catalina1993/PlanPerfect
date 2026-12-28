@@ -17,7 +17,7 @@ export function emptyState(): State {
     user: { name: '', email: '', sample: false },
     settings: { reminders: true, dueDates: true, quietHours: false, privateProjects: true },
     projects: [], tasks: [], notes: [], diary: [], lists: [], routines: [], reminders: [],
-    meetings: [], focus: [], timer: null, tags: [], alerted: [],
+    meetings: [], focus: [], timer: null, customMinutes: 45, tags: [], alerted: [],
   }
 }
 

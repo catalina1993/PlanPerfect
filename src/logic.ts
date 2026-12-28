@@ -129,6 +129,15 @@ export const stepMinutes = (r: Pick<Routine, 'steps'>) =>
 
 /* ---------- Timers ---------- */
 
+/** The longest custom timer, in minutes: 9 hours 59 minutes. */
+const MAX_LENGTH = 599
+
+/** Moves a length up or down. Steps of 5 minutes land on 5, 10, 15 and so on. */
+export function stepLength(minutes: number, by: number) {
+  const next = Math.abs(by) === 5 ? (by > 0 ? Math.floor(minutes / 5) + 1 : Math.ceil(minutes / 5) - 1) * 5 : minutes + by
+  return Math.min(MAX_LENGTH, Math.max(5, next))
+}
+
 export function elapsed(t: Timer, now = Date.now()) {
   const run = t.startedAt ? (now - t.startedAt) / 1000 : 0
   const total = t.banked + Math.max(0, run)

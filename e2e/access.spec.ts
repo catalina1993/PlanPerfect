@@ -43,6 +43,12 @@ test('every screen passes the automatic accessibility checks and fits a small ph
     await expect(page.locator('.screen')).toBeVisible()
     await expect(page.getByText('This was removed'), s).toHaveCount(0)
     await check(s)
+    if (s !== 'plan//timer') continue
+    await page.getByRole('button', { name: /^Custom/ }).click()
+    await page.locator('#length-Minutes').fill('0')
+    await page.getByRole('button', { name: 'Start timer' }).click()
+    await page.waitForTimeout(400)
+    await check('custom timer')
   }
   expect(problems).toEqual([])
 })
