@@ -1,11 +1,11 @@
 import {
   ArrowLeft, ArrowRepeat, Award, Bell, BellFill, Bicycle, Book, BookFill, Brush, Calendar, Calendar2CheckFill,
   Calendar2WeekFill, Calendar3, CalendarCheck, Calendar2Event, Calendar2EventFill, Camera, Cart, ChatDots, Check2, Check2Square,
-  CheckLg, ChevronLeft, ChevronRight, Clock, ClockFill, Copy, Cursor, Download, Droplet, EmojiNeutral, EmojiFrown,
+  CheckLg, ChevronLeft, ChevronRight, Clock, ClockFill, Copy, Cursor, DashLg, Download, Droplet, EmojiNeutral, EmojiFrown,
   EmojiSmile, Envelope, Eraser, ExclamationCircle, Eye, EyeFill, EyeSlash, FileEarmarkImage, FileEarmarkPdf,
   FileEarmarkText, Folder, FolderFill, Gear, GeoAlt, GeoAltFill, GraphUp, HourglassSplit, HouseDoor, HouseDoorFill, Images,
   Image as ImageIcon, JournalText, ListCheck, Lock, Magic, Moon, Pencil, People, PeopleFill, PlayFill, PlusCircle,
-  PlusLg, QuestionCircle, Search, Send, ShieldCheck, Stopwatch, Sun, Sunrise, Tag, Telephone, ThreeDotsVertical,
+  PlusLg, QuestionCircle, Search, Send, ShieldCheck, Sliders, Stopwatch, Sun, Sunrise, Tag, Telephone, ThreeDotsVertical,
   Trash, TrophyFill, Upload, XLg, type Icon as BootstrapIcon,
 } from 'react-bootstrap-icons'
 
@@ -21,7 +21,7 @@ const icons: Record<string, BootstrapIcon> = {
   'file-pdf': FileEarmarkPdf, 'file-text': FileEarmarkText, folder: Folder, 'folder-fill': FolderFill, gear: Gear, geo: GeoAlt,
   'geo-fill': GeoAltFill, graph: GraphUp, hourglass: HourglassSplit, home: HouseDoor, 'home-fill': HouseDoorFill, images: Images,
   image: ImageIcon, journal: JournalText, 'list-check': ListCheck, lock: Lock, magic: Magic, moon: Moon, pencil: Pencil,
-  people: People, 'people-fill': PeopleFill, play: PlayFill, create: PlusCircle, plus: PlusLg, help: QuestionCircle, search: Search,
+  people: People, 'people-fill': PeopleFill, play: PlayFill, create: PlusCircle, plus: PlusLg, minus: DashLg, sliders: Sliders, help: QuestionCircle, search: Search,
   send: Send, shield: ShieldCheck, stopwatch: Stopwatch, sun: Sun, sunrise: Sunrise, tag: Tag, phone: Telephone,
   dots: ThreeDotsVertical, trash: Trash, trophy: TrophyFill, upload: Upload, x: XLg,
 }

@@ -199,6 +199,8 @@ export interface State {
   meetings: Meeting[]
   focus: FocusSession[]
   timer: Timer | null
+  /** Minutes last chosen for a custom focus timer. */
+  customMinutes: number
   /** Tags the person typed themselves. */
   tags: string[]
   /** Keys of alerts already shown, so each one appears once. */

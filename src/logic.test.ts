@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { addDays, dueWord, hms, minutesText, monthGrid } from './dates'
-import { elapsed, occursOn, projectProgress, readNote, repeatText, spreadDates, streak } from './logic'
+import { elapsed, occursOn, projectProgress, readNote, repeatText, spreadDates, stepLength, streak } from './logic'
 import { sampleState } from './sample'
 import type { Routine } from './types'
 
@@ -73,6 +73,15 @@ describe('projects and timers', () => {
     const p = projectProgress(s.projects[0], s.tasks)
     expect(p).toMatchObject({ total: 22, done: 15, left: 7 })
   })
+  it('steps a custom length in fives and keeps it in range', () => {
+    expect(stepLength(45, 5)).toBe(50)
+    expect(stepLength(55, 5)).toBe(60)
+    expect(stepLength(47, -5)).toBe(45)
+    expect(stepLength(47, 5)).toBe(50)
+    expect(stepLength(60, -60)).toBe(5)
+    expect(stepLength(590, 60)).toBe(599)
+  })
+
   it('stops a countdown at zero and holds a paused timer', () => {
     const now = Date.now()
     expect(elapsed({ kind: 'focus', refId: '', total: 60, banked: 50, startedAt: now - 20_000 }, now)).toBe(60)

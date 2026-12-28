@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, clock, dayDate, longDate, monthGrid, monthName, parseDate, toDateStr, today } from './dates'
 import { Icon } from './icons'
 import type { DateStr, TimeStr } from './types'
+import { stepLength } from './logic'
 import { Button, Sheet, cx } from './ui'
 
 const HEAD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
@@ -134,6 +135,61 @@ export function TimeSheet({ label, value, onPick, onClose }: {
             <Button onClick={() => { onPick(pick); close() }}>Set time</Button>
           </div>
         </>
+      )}
+    </Sheet>
+  )
+}
+
+/** Any focus length from one minute to 9 hours 59 minutes. */
+export function LengthSheet({ value, onPick, onClose }: { value: number; onPick: (minutes: number) => void; onClose: () => void }) {
+  const [hours, setHours] = useState(String(Math.floor(value / 60)))
+  const [mins, setMins] = useState(String(value % 60).padStart(2, '0'))
+  const [tried, setTried] = useState(false)
+  const total = Number(hours) * 60 + Number(mins)
+  const error = Number(mins) > 59 ? 'Minutes go up to 59. Use hours for longer.' : total < 1 ? 'Choose at least 1 minute.' : ''
+  const move = (by: number) => {
+    const next = stepLength(total, by)
+    setHours(String(Math.floor(next / 60)))
+    setMins(String(next % 60).padStart(2, '0'))
+  }
+  const parts = [
+    { name: 'Hours', one: '1 hour', by: 60, text: hours, set: setHours, max: 1 },
+    { name: 'Minutes', one: '5 minutes', by: 5, text: mins, set: setMins, max: 2 },
+  ]
+  return (
+    <Sheet eyebrow="Custom timer" title="Set your length" hideClose onClose={onClose}>
+      {(close) => (
+        <form
+          noValidate className="length"
+          onSubmit={(e) => {
+            e.preventDefault()
+            setTried(true)
+            if (!error) close(() => onPick(total))
+          }}
+        >
+          <div className="pair">
+            {parts.map((p) => (
+              <div key={p.name} role="group" aria-label={p.name}>
+                <label htmlFor={`length-${p.name}`}>{p.name}</label>
+                <div className="stepper">
+                  <button type="button" aria-label={`${p.one} less`} onClick={() => move(-p.by)}><Icon name="minus" /></button>
+                  <input
+                    id={`length-${p.name}`} inputMode="numeric" autoComplete="off" maxLength={p.max} value={p.text}
+                    aria-invalid={tried && !!error} aria-describedby={tried && error ? 'length-error' : undefined}
+                    onFocus={(e) => e.target.select()} onChange={(e) => p.set(e.target.value.replace(/\D/g, ''))}
+                    onBlur={() => p.set(p.text.padStart(p.max, '0'))}
+                  />
+                  <button type="button" aria-label={`${p.one} more`} onClick={() => move(p.by)}><Icon name="plus" /></button>
+                </div>
+              </div>
+            ))}
+          </div>
+          {tried && error && <p className="error" id="length-error" role="alert">{error}</p>}
+          <div className="pair">
+            <Button kind="plain" onClick={() => close()}>Cancel</Button>
+            <Button type="submit">Start timer</Button>
+          </div>
+        </form>
       )}
     </Sheet>
   )

@@ -3,7 +3,7 @@ import { addDays, clock, dayDate, daysBetween, durationText, longDate, today, we
 import { Icon } from '../icons'
 import { factsOf, iconFor, joinWords, noteReminderAt, occursOn, pct, repeatText, routineStats, stepMinutes, uid } from '../logic'
 import { useNav } from '../nav'
-import { DateSheet, TimeSheet } from '../pickers'
+import { DateSheet, LengthSheet, TimeSheet } from '../pickers'
 import { startTimer, toggleRoutine, update, useStore } from '../store'
 import type { DateStr, DayPart, Picture, Reminder, Repeat, Routine, RoutineStep, TimeStr, Tone } from '../types'
 import {
@@ -83,7 +83,9 @@ function Routines() {
 }
 
 function Timers() {
+  const { customMinutes } = useStore()
   const nav = useNav()
+  const [custom, setCustom] = useState(false)
   const start = (min: number) => { startTimer('focus', '', min * 60); nav.push({ name: 'timer' }) }
   const play = <span className="c-teal"><Icon name="play" /></span>
   return (
@@ -97,7 +99,14 @@ function Timers() {
         <RowCard icon="sun" tone="orange" title="5 minutes" text="A quick start" end={play} onClick={() => start(5)} />
         <RowCard icon="clock" tone="blue" title="25 minutes" text="One focused block" end={play} onClick={() => start(25)} />
         <RowCard icon="hourglass" tone="purple" title="1 hour" text="Deep work" end={play} onClick={() => start(60)} />
+        <RowCard icon="sliders" tone="teal" title="Custom" text="Set your own length" onClick={() => setCustom(true)} />
       </Section>
+      {custom && (
+        <LengthSheet
+          value={customMinutes} onClose={() => setCustom(false)}
+          onPick={(min) => { update((s) => { s.customMinutes = min }); start(min) }}
+        />
+      )}
     </>
   )
 }
